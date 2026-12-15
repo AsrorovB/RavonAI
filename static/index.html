@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="tg">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0b1020">
+  <title>RavonAI — Local AI Assistant</title>
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+  <div class="shell">
+    <aside class="sidebar">
+      <div class="brand"><div class="brand-mark">R</div><div><b>RavonAI</b><small>LOCAL AI ASSISTANT</small></div></div>
+      <button class="new-chat" id="newChat">＋ Навбати нав</button>
+      <div class="side-label">ЛОИҲА</div>
+      <div class="side-note">AI-и шахсӣ, ройгон ва маҳаллӣ. Маълумоти гуфтугӯ дар компютери худат нигоҳ дошта мешавад.</div>
+      <div class="side-bottom">
+        <div class="status-line"><span id="statusDot" class="dot"></span><span id="statusText">Санҷиши Ollama…</span></div>
+        <a href="https://github.com/AsrorovB" target="_blank" rel="noreferrer">GitHub-и муаллиф ↗</a>
+      </div>
+    </aside>
+
+    <main class="main">
+      <header class="topbar">
+        <div><div class="eyebrow">ЁРДАМЧИИ ЗЕҲНИ СУНЪӢ</div><h1>Салом! Ман RavonAI ҳастам.</h1><p>Чӣ кор карда метавонам?</p></div>
+        <div class="controls">
+          <label>Забон
+            <select id="language">
+              <option value="auto">Автоматӣ</option>
+              <option value="tg">Тоҷикӣ</option>
+              <option value="ru">Русӣ</option>
+              <option value="en">English</option>
+            </select>
+          </label>
+          <label>Модел
+            <select id="model"><option value="">Пайвастшавӣ…</option></select>
+          </label>
+        </div>
+      </header>
+
+      <section class="welcome" id="welcome">
+        <div class="orb">✳</div>
+        <h2>Аз куҷо оғоз мекунем?</h2>
+        <p>Савол деҳ, идея пешниҳод кун ё чизеро омӯз.</p>
+        <div class="suggestions">
+          <button class="suggestion">Зеҳни сунъӣ чист? Бо мисол фаҳмон.</button>
+          <button class="suggestion">Барои ман нақшаи омӯзиши Python соз.</button>
+          <button class="suggestion">Ин идеяро ба лоиҳаи воқеӣ табдил деҳ.</button>
+        </div>
+      </section>
+
+      <section class="messages" id="messages" aria-live="polite"></section>
+
+      <form class="composer" id="chatForm">
+        <textarea id="prompt" rows="1" placeholder="Паёматро навис..." maxlength="12000"></textarea>
+        <div class="composer-bottom"><span>RavonAI дар компютери ту кор мекунад · Ҷавобҳо метавонанд хато бошанд</span><button id="send" type="submit" aria-label="Фиристодан">↑</button></div>
+      </form>
+      <footer>RavonAI · Open Source · Бо Ollama кор мекунад</footer>
+    </main>
+  </div>
+  <script src="/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="tg">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="RavonAI — ёвари зеҳни сунъии маҳаллӣ бо Ollama.">
+  <title>RavonAI — Ёвари зеҳнӣ</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar">
+      <div class="brand"><div class="brand-mark">R</div><div><strong>RavonAI</strong><small>Local AI assistant</small></div></div>
+      <button id="new-chat" class="new-chat">＋ Чати нав</button>
+      <div class="side-note">
+        <span class="dot"></span>
+        <div><b>Маҳаллӣ ва хусусӣ</b><small>Паёмҳо ба Ollama-и компютери шумо мераванд.</small></div>
+      </div>
+      <div class="sidebar-footer">Open source · MIT License</div>
+    </aside>
+
+    <main class="main">
+      <header class="topbar">
+        <div><span class="eyebrow">ЁВАРИ ШАХСИИ ШУМО</span><h1>Салом! Ман RavonAI ҳастам.</h1></div>
+        <div class="status" id="status"><span class="status-dot"></span><span>Санҷиши Ollama...</span></div>
+      </header>
+
+      <section class="welcome" id="welcome">
+        <p class="welcome-kicker">RAVONAI / LOCAL INTELLIGENCE</p>
+        <h2>Фикр кун. Савол деҳ.<br><em>Ҷавоб пайдо кун.</em></h2>
+        <p class="welcome-copy">Ёвари зеҳнии маҳаллӣ, ки бо моделҳои Ollama кор мекунад. Саволатро ба тоҷикӣ, русӣ ё англисӣ навис.</p>
+        <div class="suggestions">
+          <button class="suggestion">Зеҳни сунъӣ чист? Бо мисол фаҳмон.</button>
+          <button class="suggestion">Барои омӯзиши Python нақша соз.</button>
+          <button class="suggestion">Ин матнро ба тоҷикӣ тарҷума кун.</button>
+        </div>
+      </section>
+
+      <section id="messages" class="messages" aria-live="polite"></section>
+
+      <form id="chat-form" class="composer">
+        <div class="composer-tools">
+          <label for="model-select">Модел</label>
+          <select id="model-select"><option value="qwen2.5:3b">qwen2.5:3b</option></select>
+          <span class="local-label">● LOCAL</span>
+        </div>
+        <div class="input-row">
+          <textarea id="message-input" rows="1" placeholder="Паёми худро навис..." required></textarea>
+          <button id="send-button" type="submit" aria-label="Ирсол">➤</button>
+        </div>
+        <p class="disclaimer">RavonAI метавонад хато кунад. Маълумоти муҳимро санҷед.</p>
+      </form>
+    </main>
+  </div>
+  <script src="{{ url_for('static', filename='app.js') }}"></script>
+</body>
+</html>
